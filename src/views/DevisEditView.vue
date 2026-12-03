@@ -9,6 +9,7 @@ import {
 } from '@/utils/devis'
 import PickerSheet from '@/components/PickerSheet.vue'
 import ConfirmDelete from '@/components/ConfirmDelete.vue'
+import { genererPdf, partagerFichier, telechargerFichier, nomFichier } from '@/utils/pdf'
 
 const route = useRoute()
 const router = useRouter()
@@ -108,6 +109,29 @@ async function setStatut(key) {
   else touch()
 }
 
+const pdfBusy = ref(false)
+
+async function pdf(action) {
+  pdfBusy.value = true
+  try {
+    if (dirty.value) await save()
+    const blob = await genererPdf(devis)
+    const filename = nomFichier(devis)
+    if (action === 'share') {
+      const res = await partagerFichier(blob, filename, `Devis ${devis.numero}`)
+      if (res === 'downloaded') flash('PDF téléchargé')
+    } else {
+      telechargerFichier(blob, filename)
+      flash('PDF téléchargé')
+    }
+  } catch (e) {
+    console.error(e)
+    flash('Erreur lors de la création du PDF')
+  } finally {
+    pdfBusy.value = false
+  }
+}
+
 async function dupliquer() {
   if (dirty.value) await save()
   const id = await dupliquerDevis(devis.id)
@@ -194,6 +218,15 @@ async function supprimer() {
         <span>Total à payer</span><span>{{ formatFCFA(totaux.total) }}</span>
       </div>
       <label>Notes <textarea v-model="devis.notes" rows="3" placeholder="Délais, conditions, acompte…" /></label>
+    </section>
+
+    <section v-if="!isNew" class="card form">
+      <h2>PDF</h2>
+      <div class="row">
+        <button type="button" class="btn primary" :disabled="pdfBusy || !devis.lignes.length" @click="pdf('share')">Partager</button>
+        <button type="button" class="btn secondary" :disabled="pdfBusy || !devis.lignes.length" @click="pdf('download')">Télécharger</button>
+      </div>
+      <p v-if="!devis.lignes.length" class="muted small">Ajoutez au moins une ligne pour générer le PDF.</p>
     </section>
 
     <section v-if="!isNew" class="card form">

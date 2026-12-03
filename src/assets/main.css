@@ -229,3 +229,10 @@ a.fab { align-items: center; justify-content: center; }
 .savebar .btn { min-width: 150px; }
 
 .picker { display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+
+.file-btn { position: relative; display: flex !important; align-items: center; justify-content: center; text-align: center; color: var(--primary) !important; font-size: 1rem !important; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.logo-field { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.logo-preview { max-height: 64px; max-width: 140px; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; padding: 4px; background: #fff; }
+.logo-actions { display: flex; gap: 8px; flex: 1; }
+.logo-actions .file-btn { flex: 1; }

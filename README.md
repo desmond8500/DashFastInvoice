@@ -25,4 +25,4 @@ npm run release:minor   # 0.1.0 -> 0.2.0, puis build
 1. Socle : Vue 3, PWA hors ligne, stockage local ✅
 2. Clients et articles (CRUD) ✅
 3. Devis (CRUD, numérotation, remise, statut, duplication) ✅
-4. PDF neutre, partage, sauvegarde/restauration JSON
+4. PDF neutre, partage, sauvegarde/restauration JSON ✅
